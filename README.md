@@ -317,76 +317,7 @@ The Weather dashboard looks like this:
 
 ### Alert handler
 
-The goal is to play a sound when Grafana produces an alert that matches certain criteria,
-e.g. when the CO2 metric rises above given level (time to open a window).
-
-- connect the [USB speaker](https://www.adafruit.com/product/3369)
-- create `/etc/modprobe.d/alsa.conf` with the following content to make sure the USB audio card does not change Alsa slots on reboot:
-```
-options snd slots=snd-bcm2835,vc4,vc4,snd-usb-audio
-```
-- reboot
-- install pre-requisites:
-```
-  sudo apt-get install -y mpg123
-```
-- get the list of Alsa devices:
-```
-   aplay -l
-```
-  - the USB speaker should show up as:
-```
-card 3: UACDemoV10 [UACDemoV1.0], device 0: USB Audio [USB Audio]
-  Subdevices: 1/1
-  Subdevice #0: subdevice #0
-```
-- setup sound card in Alsa config (using the device index from `aplay -l`):
-```
-  sudo sed -i /usr/share/alsa/alsa.conf \
-      -e 's/^defaults.ctl.card 0/defaults.ctl.card 3/' \
-      -e 's/^defaults.pcm.card 0/defaults.pcm.card 3/'
-```
-- copy some MP3 files (with `.mp3` suffix) to `/srv/weather/`
-- create configuration in `musicalert.ini` like so:
-```
-[global]
-# allows to override the --loglevel command line option
-loglevel = debug
-
-[mp3match]
-# Rules to match mp3 files to play. The key is the file name,
-# the value is either a string to exact match the alert name
-# or a list to exact match the alert name and regexp match the
-# 'valueString' value in the alert. This is handy to have different
-# files matching the same alert name but different payload. 
-#
-# All the files in this section have to readable.
-"foo.mp3" = "Foo foo"
-"Bar.mp3" = ["Bar bar", ".*Bar.*"] 
-
-# This section is optional, the defaults are 8 and 23.
-# The mp3 file will not be played outside of this range.
-[start_end]
-start_hr = 10
-end_hr = 20
-```
-- test the alert in Grafana (it should start playing the MP3 file)
-  - run:
-  ```
-  cd /srv/weather
-  . ./env/bin/activate
-  ./musicalert.py -l debug
-  ```
-  - go to Alerts -> Notification channels and hit 'Test'
-  - a mp3 should be played
-- install the service
-```
-  sudo cp /srv/weather/musicalert.service /etc/systemd/system/
-  sudo systemctl enable musicalert
-  sudo systemctl daemon-reload
-  sudo systemctl start musicalert
-  systemctl status musicalert
-```
+Install https://github.com/vladak/musicalert with the USB speaker.
 
 ## Links
 
