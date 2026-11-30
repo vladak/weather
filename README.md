@@ -309,7 +309,7 @@ Under the `scrape_configs` section in `/etc/prometheus/prometheus.yml` there sho
 - provision the dashboards from the `.json` files in the `grafana/provisioning/dashboards` directory
 - setup Alert notification channels (set both as _Default_):
   - [PagerDuty](https://www.pagerduty.com/)
-  - `localhost:8333` (for the _Alert handler_ below)
+  - MQTT sending alerts to the "grafana/alerts" topic
 
 The Weather dashboard looks like this:
 
