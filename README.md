@@ -338,4 +338,5 @@ Install https://github.com/vladak/musicalert with the USB speaker.
 ## Lessons learned
 
 - with brand new ENS160 sensor (powered for the first time) it is necessary to wait for multiple hours before it is ready to use: https://forums.adafruit.com/viewtopic.php?p=1047569#p1047569
-- If a metric with particular label becomes missing in Grafana while at least one of the other lables is fine, it will not be detected. For the detection it is necessary to have a separate rule. See https://grafana.com/docs/grafana/latest/alerting/guides/missing-data/
+- sensors go bad over time, esp. CO2/TVOC sensors, so it is good to have a replacement ready
+  - If a metric with particular label becomes missing in Grafana while at least one of the other lables is fine, it will not be detected. For the detection it is necessary to have a separate rule. See https://grafana.com/docs/grafana/latest/alerting/guides/missing-data/
