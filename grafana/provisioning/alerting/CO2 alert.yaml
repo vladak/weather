@@ -1,0 +1,148 @@
+apiVersion: 1
+groups:
+    - orgId: 1
+      name: CO2 alert
+      folder: General Alerting
+      interval: 1m
+      rules:
+        - uid: 6ID0oJR4z
+          title: CO2 alert
+          condition: C
+          data:
+            - refId: A
+              relativeTimeRange:
+                from: 300
+                to: 0
+              datasourceUid: "000000008"
+              model:
+                expr: co2_ppm
+                format: time_series
+                intervalFactor: 1
+                intervalMs: 1000
+                legendFormat: ""
+                maxDataPoints: 43200
+                refId: A
+            - refId: B
+              datasourceUid: __expr__
+              model:
+                conditions:
+                    - evaluator:
+                        params:
+                            - 0
+                            - 0
+                        type: gt
+                      operator:
+                        type: and
+                      query:
+                        params: []
+                      reducer:
+                        params: []
+                        type: avg
+                      type: query
+                datasource:
+                    name: Expression
+                    type: __expr__
+                    uid: __expr__
+                expression: A
+                intervalMs: 1000
+                maxDataPoints: 43200
+                reducer: max
+                refId: B
+                settings:
+                    mode: dropNN
+                type: reduce
+            - refId: C
+              datasourceUid: __expr__
+              model:
+                conditions:
+                    - evaluator:
+                        params:
+                            - 1200
+                            - 0
+                        type: gt
+                      operator:
+                        type: and
+                      query:
+                        params: []
+                      reducer:
+                        params: []
+                        type: avg
+                      type: query
+                datasource:
+                    name: Expression
+                    type: __expr__
+                    uid: __expr__
+                expression: B
+                intervalMs: 1000
+                maxDataPoints: 43200
+                refId: C
+                type: threshold
+          dashboardUid: i-qDInzRk
+          panelId: 9
+          noDataState: NoData
+          execErrState: Alerting
+          for: 5m
+          annotations:
+            __alertId__: "5"
+            __dashboardUid__: i-qDInzRk
+            __panelId__: "9"
+            location: '{{ $labels.location }}'
+            summary: CO2 in {{ $labels.location }}
+          labels:
+            alertname: CO2 alert
+            rule_uid: 6ID0oJR4z
+          isPaused: false
+        - uid: fg6r6o0lh883kb
+          title: CO2 data check
+          condition: C
+          data:
+            - refId: A
+              relativeTimeRange:
+                from: 600
+                to: 0
+              datasourceUid: "000000008"
+              model:
+                editorMode: code
+                expr: |-
+                    present_over_time(co2_ppm{}[24h])
+                    unless
+                    present_over_time(co2_ppm{}[10m])
+                instant: true
+                intervalMs: 1000
+                legendFormat: __auto
+                maxDataPoints: 43200
+                range: false
+                refId: A
+            - refId: C
+              datasourceUid: __expr__
+              model:
+                conditions:
+                    - evaluator:
+                        params:
+                            - 0
+                        type: gt
+                      operator:
+                        type: and
+                      query:
+                        params:
+                            - C
+                      reducer:
+                        params: []
+                        type: last
+                      type: query
+                datasource:
+                    type: __expr__
+                    uid: __expr__
+                expression: A
+                intervalMs: 1000
+                maxDataPoints: 43200
+                refId: C
+                type: threshold
+          noDataState: NoData
+          execErrState: Error
+          for: 1m
+          annotations:
+            summary: CO2 metric missing data
+          isPaused: false
+          notification_settings:
+            receiver: autogen-contact-point-default
