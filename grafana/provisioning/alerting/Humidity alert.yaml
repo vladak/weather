@@ -1,0 +1,148 @@
+apiVersion: 1
+groups:
+    - orgId: 1
+      name: Humidity alert
+      folder: General Alerting
+      interval: 1m
+      rules:
+        - uid: kHvAT1g4z
+          title: Humidity alert (inside only)
+          condition: C
+          data:
+            - refId: A
+              relativeTimeRange:
+                from: 300
+                to: 0
+              datasourceUid: "000000008"
+              model:
+                editorMode: code
+                expr: humidity{sensor!~"terasa/.+"} and humidity{sensor!~"sklep/.+"}
+                format: time_series
+                instant: true
+                intervalFactor: 1
+                intervalMs: 1000
+                maxDataPoints: 43200
+                range: false
+                refId: A
+            - refId: B
+              datasourceUid: __expr__
+              model:
+                conditions:
+                    - evaluator:
+                        params:
+                            - 0
+                            - 0
+                        type: gt
+                      operator:
+                        type: and
+                      query:
+                        params: []
+                      reducer:
+                        params: []
+                        type: avg
+                      type: query
+                datasource:
+                    name: Expression
+                    type: __expr__
+                    uid: __expr__
+                expression: A
+                intervalMs: 1000
+                maxDataPoints: 43200
+                reducer: mean
+                refId: B
+                settings:
+                    mode: dropNN
+                type: reduce
+            - refId: C
+              datasourceUid: __expr__
+              model:
+                conditions:
+                    - evaluator:
+                        params:
+                            - 60
+                            - 0
+                        type: gt
+                      operator:
+                        type: and
+                      query:
+                        params: []
+                      reducer:
+                        params: []
+                        type: avg
+                      type: query
+                datasource:
+                    name: Expression
+                    type: __expr__
+                    uid: __expr__
+                expression: B
+                intervalMs: 1000
+                maxDataPoints: 43200
+                refId: C
+                type: threshold
+          dashboardUid: i-qDInzRk
+          panelId: 11
+          noDataState: NoData
+          execErrState: Alerting
+          for: 5m
+          annotations:
+            __alertId__: "6"
+            __dashboardUid__: i-qDInzRk
+            __panelId__: "11"
+          labels:
+            alertname: Humidity alert
+            rule_uid: kHvAT1g4z
+          isPaused: false
+        - uid: bg6r892t94r9ca
+          title: humidity data check
+          condition: C
+          data:
+            - refId: A
+              relativeTimeRange:
+                from: 600
+                to: 0
+              datasourceUid: "000000008"
+              model:
+                editorMode: code
+                expr: |-
+                    present_over_time(humidity{}[24h])
+                    unless
+                    present_over_time(humidity{}[10m])
+                instant: true
+                intervalMs: 1000
+                legendFormat: __auto
+                maxDataPoints: 43200
+                range: false
+                refId: A
+            - refId: C
+              datasourceUid: __expr__
+              model:
+                conditions:
+                    - evaluator:
+                        params:
+                            - 0
+                        type: gt
+                      operator:
+                        type: and
+                      query:
+                        params:
+                            - C
+                      reducer:
+                        params: []
+                        type: last
+                      type: query
+                datasource:
+                    type: __expr__
+                    uid: __expr__
+                expression: A
+                intervalMs: 1000
+                maxDataPoints: 43200
+                refId: C
+                type: threshold
+          noDataState: NoData
+          execErrState: Error
+          for: 1m
+          annotations:
+            summary: humidity data missing
+          isPaused: false
+          notification_settings:
+            receiver: autogen-contact-point-default
