@@ -42,6 +42,8 @@ The mounting grids are fastened to the Pi enclosure with a coated metal wire.
 
 I will yet see how this fares w.r.t. thermal regulation impacting the measurements. All the temperature sensors are not on the metal grids so that's okay.
 
+The disadvantage is that changing a sensor in lower floor might require deattaching the upper floor.
+
 <img src="img/top-disassembled.jpg" alt="drawing" width="400"/>
 <img src="img/side-disassembled.jpg" alt="drawing" width="400"/>
 <img src="img/rear-assembled.jpg" alt="drawing" width="400"/>
