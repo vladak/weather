@@ -1,0 +1,87 @@
+apiVersion: 1
+groups:
+    - orgId: 1
+      name: temperature
+      folder: General Alerting
+      interval: 1m
+      rules:
+        - uid: bszYTPh4z
+          title: Temperature over 45C
+          condition: C
+          data:
+            - refId: A
+              relativeTimeRange:
+                from: 21600
+                to: 0
+              datasourceUid: "000000008"
+              model:
+                datasource:
+                    type: prometheus
+                    uid: "000000008"
+                editorMode: code
+                expr: last_over_time(temperature[30m])
+                interval: ""
+                intervalMs: 15000
+                legendFormat: '{{location}}/{{sensor}}'
+                maxDataPoints: 43200
+                range: true
+                refId: A
+            - refId: B
+              datasourceUid: "-100"
+              model:
+                conditions:
+                    - evaluator:
+                        params: []
+                        type: gt
+                      operator:
+                        type: and
+                      query:
+                        params:
+                            - B
+                      reducer:
+                        params: []
+                        type: last
+                      type: query
+                datasource:
+                    type: __expr__
+                    uid: "-100"
+                expression: A
+                intervalMs: 1000
+                maxDataPoints: 43200
+                reducer: last
+                refId: B
+                type: reduce
+            - refId: C
+              datasourceUid: "-100"
+              model:
+                conditions:
+                    - evaluator:
+                        params:
+                            - 45
+                        type: gt
+                      operator:
+                        type: and
+                      query:
+                        params:
+                            - C
+                      reducer:
+                        params: []
+                        type: last
+                      type: query
+                datasource:
+                    type: __expr__
+                    uid: "-100"
+                expression: B
+                intervalMs: 1000
+                maxDataPoints: 43200
+                refId: C
+                type: threshold
+          dashboardUid: YxX8sU74z
+          panelId: 2
+          noDataState: NoData
+          execErrState: Error
+          for: 5m
+          annotations:
+            __dashboardUid__: YxX8sU74z
+            __panelId__: "2"
+          isPaused: false
